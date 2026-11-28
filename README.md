@@ -2,7 +2,22 @@
 
 ## Beskrivelse
 
-Oppretter og manipulerer testdata for [spleis](https://www.github.com/navikt/helse-spleis).
+Oppretter og manipulerer testdata for [spleis](https://www.github.com/navikt/helse-spleis). Appen kjører bare i dev, og har en frontend der utviklere og testere kan lage testpersoner og følge med på hva som skjer med dem.
+
+## Hva appen gjør
+
+- Lager sykmeldinger, søknader og arbeidsgiveropplysninger for en testperson og sender dem til Spleis.
+- Kan styre hva medlemskapsvurderingen skal svare for testpersonen.
+- Slår opp person, arbeidsforhold, organisasjoner og inntekter, slik at det er lettere å lage testdata som passer.
+- Sletter testpersoner fra Spleis og appene rundt.
+- Viser endringer i vedtaksperiodene til en testperson mens de skjer.
+- Har testdata for forsikringer i en egen database, som sp-forsikring leser i dev.
+
+## Integrasjoner
+
+- **Sender** dokumenter, behov og sletting av personer på rapiden.
+- **Mottar** endringer i vedtaksperioder, forespørsler til arbeidsgiver og bekreftelser på slettede personer fra rapiden.
+- **Henter** personopplysninger fra Speed, arbeidsforhold fra Aa-registeret, organisasjoner fra Enhetsregisteret og inntekter fra Inntektskomponenten.
 
 ## Kjøre lokalt
 
@@ -45,4 +60,4 @@ Husk at working directory må være satt til spleis-testdata-mappen, ellers finn
 
 Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
 
-Interne henvendelser kan sendes via Slack i kanalen [#team-sas-værsågod](https://nav-it.slack.com/archives/C019637N90X).
+Interne henvendelser kan sendes via Slack i kanalen [#sykepenger-værsågod](https://nav-it.slack.com/archives/C019637N90X).

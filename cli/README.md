@@ -7,7 +7,7 @@ I source-me ligger kode for å kunne opprette lønninger i inntektstubben.
 Hvordan bruke:
 
 - Åpne en terminal
-- source filen: `. helse-test-data/cli/source-me`
+- source filen: `. cli/source-me.sh` fra rota av repoet
 - Kjør `auth` for å autentisere
 - Kjør ønsket kommando
 

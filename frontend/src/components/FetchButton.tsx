@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Button } from "@navikt/ds-react";
 import { CheckmarkCircleIcon, XMarkOctagonIcon } from "@navikt/aksel-icons";
 import { Spinner } from "./Spinner";
+import { slippGaveregn } from "../jul/Gaveregn";
 
 const error = (status?: number): boolean =>
   status !== undefined && status !== null && status >= 400;
@@ -31,15 +32,23 @@ export const FetchButton: React.FC<FetchButtonProps> = ({
   status,
   children,
   ...rest
-}) => (
-  <Button
-    data-color={
-      error(status) ? "danger" : success(status) ? "success" : undefined
-    }
-    icon={ikon(isFetching, status)}
-    iconPosition="right"
-    {...rest}
-  >
-    {children}
-  </Button>
-);
+}) => {
+  const vellykket = !isFetching && success(status);
+
+  useEffect(() => {
+    if (vellykket) slippGaveregn();
+  }, [vellykket]);
+
+  return (
+    <Button
+      data-color={
+        error(status) ? "danger" : success(status) ? "success" : undefined
+      }
+      icon={ikon(isFetching, status)}
+      iconPosition="right"
+      {...rest}
+    >
+      {children}
+    </Button>
+  );
+};

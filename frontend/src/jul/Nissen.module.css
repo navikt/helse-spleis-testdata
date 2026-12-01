@@ -1,0 +1,40 @@
+.Nissen {
+  position: fixed;
+  bottom: 0;
+  left: 1.5rem;
+  z-index: 950;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 3rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(85%);
+  animation: tittut 45s ease-in-out 10s infinite;
+}
+
+.Nissen:hover {
+  animation-play-state: paused;
+  transform: translateY(10%) rotate(-8deg);
+}
+
+@keyframes tittut {
+  0%,
+  88%,
+  100% {
+    transform: translateY(85%);
+  }
+  91%,
+  97% {
+    transform: translateY(10%) rotate(-8deg);
+  }
+  94% {
+    transform: translateY(10%) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Nissen {
+    animation: none;
+  }
+}

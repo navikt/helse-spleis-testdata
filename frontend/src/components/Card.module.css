@@ -1,0 +1,17 @@
+.Card {
+  position: relative;
+}
+
+.Card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  border-radius: var(--ax-radius-8) var(--ax-radius-8) 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #c8102e 0 8px,
+    #ffffff 8px 16px
+  );
+  pointer-events: none;
+}

@@ -1,0 +1,75 @@
+.Kanefart {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1001;
+  overflow: hidden;
+}
+
+.Kane {
+  position: absolute;
+  top: 18vh;
+  left: 0;
+  font-size: 3rem;
+  white-space: nowrap;
+  transform: scaleX(-1);
+  animation: fly 7s linear both;
+  filter: drop-shadow(0 0 6px #ffcd38);
+}
+
+.Hoho {
+  position: absolute;
+  top: 30vh;
+  width: 100%;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #c8102e;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 12px #fff;
+  animation: hoho 7s ease-in-out both;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(-30vw, 10vh) scaleX(-1);
+  }
+  25% {
+    transform: translate(20vw, -4vh) scaleX(-1);
+  }
+  50% {
+    transform: translate(50vw, 6vh) scaleX(-1);
+  }
+  75% {
+    transform: translate(80vw, -6vh) scaleX(-1);
+  }
+  100% {
+    transform: translate(120vw, 2vh) scaleX(-1);
+  }
+}
+
+@keyframes hoho {
+  0%,
+  15% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  30%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Kane {
+    display: none;
+  }
+  .Hoho {
+    animation: none;
+  }
+}

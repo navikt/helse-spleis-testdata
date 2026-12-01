@@ -12,6 +12,12 @@ import { SystemMessages } from "./components/SystemMessages";
 
 import styles from "./App.module.css";
 import { AppStatus } from "./components/AppStatus";
+import { Snøfall } from "./jul/Snøfall";
+import { Lysslynge } from "./jul/Lysslynge";
+import { Gaveregn } from "./jul/Gaveregn";
+import { Kanefart } from "./jul/Kanefart";
+import { Nissen } from "./jul/Nissen";
+import vinterlandskap from "./assets/jul/vinterlandskap.svg";
 
 export const App = () => {
   const theme = useTheme();
@@ -19,6 +25,7 @@ export const App = () => {
   return (
     <Theme theme={theme} hasBackground className={styles.App}>
       <Header />
+      <Lysslynge />
       <main className={styles.Main}>
         <Routes>
           <Route
@@ -34,7 +41,17 @@ export const App = () => {
           <Route path="/testgruppe" element={<HentTestgruppe />} />
         </Routes>
       </main>
+      <img
+        src={vinterlandskap}
+        alt=""
+        aria-hidden
+        className={styles.Vinterlandskap}
+      />
       <SystemMessages />
+      <Snøfall />
+      <Gaveregn />
+      <Kanefart />
+      <Nissen />
     </Theme>
   );
 };

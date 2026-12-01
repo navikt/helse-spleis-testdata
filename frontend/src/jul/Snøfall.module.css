@@ -1,0 +1,43 @@
+.Snøfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 900;
+}
+
+.Fnugg {
+  position: absolute;
+  top: -2rem;
+  color: #b9dcff;
+  text-shadow: 0 0 4px rgba(40, 90, 160, 0.6);
+  user-select: none;
+  animation-name: fall, svai;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+@keyframes svai {
+  from {
+    margin-left: -1.5rem;
+  }
+  to {
+    margin-left: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Snøfall {
+    display: none;
+  }
+}

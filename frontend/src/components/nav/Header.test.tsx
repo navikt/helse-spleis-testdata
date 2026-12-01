@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { Header } from "./Header";
@@ -39,5 +40,18 @@ describe("Header", () => {
     expect(
       screen.getByRole("link", { name: /Opprett dokumenter/ }),
     ).toHaveAttribute("aria-current", "page");
+  });
+
+  it("husker at snøfallet er skrudd av", async () => {
+    renderAt("/");
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Skru av snøfall" }),
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Skru på snøfall" }),
+    ).toBeInTheDocument();
+    expect(localStorage.getItem("jul.snøfall")).toBe("false");
   });
 });

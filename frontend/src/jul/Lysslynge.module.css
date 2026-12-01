@@ -1,0 +1,57 @@
+.Lysslynge {
+  display: flex;
+  justify-content: space-around;
+  height: 1.25rem;
+  overflow: hidden;
+  background: radial-gradient(
+      ellipse at 50% -40%,
+      transparent 60%,
+      #1f5130 61%,
+      #1f5130 66%,
+      transparent 67%
+    )
+    0 0 / 2.5rem 100% repeat-x;
+}
+
+.Pære {
+  width: 0.55rem;
+  height: 0.8rem;
+  margin-top: 0.3rem;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  animation: blink 2.1s ease-in-out infinite;
+}
+
+.Rød {
+  --pære: #e5283b;
+}
+.Grønn {
+  --pære: #2fbf5b;
+}
+.Gull {
+  --pære: #ffcd38;
+}
+.Blå {
+  --pære: #3aa0ff;
+}
+
+.Pære {
+  background: var(--pære);
+  box-shadow: 0 0 8px 2px var(--pære);
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Pære {
+    animation: none;
+  }
+}

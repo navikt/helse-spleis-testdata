@@ -1,4 +1,5 @@
 import React, { createContext, ReactNode, useContext, useState } from "react";
+import { JulProvider } from "../jul/JulContext";
 
 export type Theme = "light" | "dark";
 
@@ -46,7 +47,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({
         setSystemMessages,
       }}
     >
-      {children}
+      <JulProvider>{children}</JulProvider>
     </AppContext.Provider>
   );
 };

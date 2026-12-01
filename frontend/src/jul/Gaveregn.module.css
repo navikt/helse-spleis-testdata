@@ -1,0 +1,30 @@
+.Gaveregn {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.Gave {
+  position: absolute;
+  top: -3rem;
+  animation-name: dryss;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+  animation-fill-mode: both;
+}
+
+@keyframes dryss {
+  from {
+    transform: translateY(0) rotate(-20deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(340deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Gaveregn {
+    display: none;
+  }
+}

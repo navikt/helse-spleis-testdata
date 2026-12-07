@@ -11,7 +11,7 @@ import {
 } from "@navikt/ds-react";
 import { useLocalStorageState } from "../state/persistance";
 import { slippGaveregn } from "./Gaveregn";
-import { ANTALL_LUKER, kanÅpneLuke, LUKER, nedtelling } from "./julekalender";
+import { ANTALL_LUKER, kanÅpneLuke, LUKER, nedtelling } from "./julekalenderLogikk";
 import styles from "./Julekalender.module.css";
 
 export const Julekalender: React.FC = () => {

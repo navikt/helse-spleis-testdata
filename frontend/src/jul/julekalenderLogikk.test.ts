@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dagerTilJulaften, kanÅpneLuke, nedtelling } from "./julekalender";
+import { dagerTilJulaften, kanÅpneLuke, nedtelling } from "./julekalenderLogikk";
 
 describe("julekalender", () => {
   it("teller ned til julaften i år", () => {

@@ -10,6 +10,7 @@ import { FormDatePicker } from "../../components/FormDatePicker";
 import {
   validateArbeidsgrad,
   validateInntekt,
+  validateOptionalSøknadId,
   validateOptionalOrganisasjonsnummer,
   validateSykdomsgrad,
 } from "../formValidation";
@@ -122,6 +123,15 @@ export const SøknadCard = React.memo(() => {
             />
           </>
         )}
+        <FormInput
+          data-testid="korrigerer"
+          label="Korrigerer søknad-ID"
+          errors={formState.errors}
+          {...register("søknad.korrigerer", {
+            required: false,
+            validate: validateOptionalSøknadId,
+          })}
+        />
         <Checkbox
           data-testid="harAndreInntektskilder"
           label="Har andre inntektskilder"

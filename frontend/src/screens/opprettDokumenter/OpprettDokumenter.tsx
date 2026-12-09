@@ -20,7 +20,7 @@ import {Egenmeldingsdager} from "./Egenmeldingsdager";
 import {InntektFraNyttArbeidsforhold} from "./InntektFraNyttArbeidsforhold";
 import {nanoid} from "nanoid";
 import {useAddSystemMessage} from "../../state/useSystemMessages";
-import {Tracelenke, traceUrlFra} from "../../components/Tracelenker";
+import {søknadIdFra, Tracelenke, traceUrlFra} from "../../components/Tracelenker";
 
 type OpprettVedtaksperiodePayload = PersonDTO &
   FellesDTO & {
@@ -85,6 +85,7 @@ const createOpprettVedtaksperiodePayload = (
               tom: values.søknad.meldingTilNavDagerFraSykmeldingTom,
             }
           : null,
+      korrigerer: values.søknad.korrigerer?.trim() || null,
     };
   };
 
@@ -188,6 +189,7 @@ export const OpprettDokumenter = React.memo(() => {
   const [errorBody, setErrorBody] = useState<string>();
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [tracelenker, setTracelenker] = useState<Tracelenke[]>([]);
+  const [sendtSøknadId, setSendtSøknadId] = useState<string>();
 
   const leggTilTracelenke = (tekst: string, body: unknown) => {
     const url = traceUrlFra(body);
@@ -246,6 +248,7 @@ export const OpprettDokumenter = React.memo(() => {
       return;
     }
     setTracelenker([]);
+    setSendtSøknadId(undefined);
     setIsFetching(true);
     const response = await postOpprettVedtaksperiode(data);
     const { status } = response;
@@ -255,6 +258,7 @@ export const OpprettDokumenter = React.memo(() => {
 
     if (status < 400) {
       leggTilTracelenke("Dokumenter", errorBody);
+      setSendtSøknadId(søknadIdFra(errorBody));
       addMessage({
         id: nanoid(),
         text: "Dokumenter er sendt.",
@@ -313,6 +317,7 @@ export const OpprettDokumenter = React.memo(() => {
               isPersonNotFound={personIkkeFunnet}
               errorBody={errorBody}
               tracelenker={tracelenker}
+              sendtSøknadId={sendtSøknadId}
             />
             {skalSendeSøknad && <SøknadCard />}
             {erArbeidstaker && <InntektsmeldingCard />}

@@ -223,6 +223,44 @@ describe("OpprettDokumenter", () => {
     expect(screen.getByRole("link", { name: /Dokumenter/ })).toBeVisible();
   });
 
+  it("sender korrigerer og viser søknad-ID-en til den sendte søknaden", async () => {
+    render(<OpprettDokumenter />, { wrapper });
+
+    const orgnr = "987654321";
+    const opprinnelig = "f75c33dd-3c89-4305-8de8-472a7e598f82";
+    const sendt = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d";
+    mockPersonNavn();
+    mockArbeidsforhold(orgnr);
+    mockStandardInntekt(orgnr, "54321");
+    mockOrganisasjonnavn(orgnr);
+
+    await userEvent.type(screen.getByTestId("fnr"), "01234567890");
+    await userEvent.type(screen.getByTestId("orgnummer"), orgnr);
+    await waitFor(() =>
+      expect(screen.getByRole("textbox", { name: /Inntekt/ })).toHaveValue(
+        "54321",
+      ),
+    );
+    await userEvent.type(screen.getByTestId("korrigerer"), opprinnelig);
+
+    mockFetchResponse({
+      status: 200,
+      text: () => JSON.stringify({ traceUrl: null, søknadId: sendt }),
+    });
+    await userEvent.click(screen.getByText("Opprett dokumenter"));
+
+    await waitFor(() =>
+      expect(
+        screen.getByRole("textbox", { name: /Søknad-ID \(til korrigering\)/ }),
+      ).toHaveValue(sendt),
+    );
+    const vedtaksperiodeCall = (fetch as Mock).mock.calls.find(
+      ([url]) => url === "http://0.0.0.0:8080/vedtaksperiode",
+    );
+    const body = JSON.parse(vedtaksperiodeCall?.[1]?.body ?? "{}");
+    expect(body.søknad?.korrigerer).toEqual(opprinnelig);
+  });
+
   it("viser ikke vedtaksperiode-ID når søknad sendes", async () => {
     render(<OpprettDokumenter />, { wrapper });
 
@@ -534,6 +572,7 @@ describe("OpprettDokumenter", () => {
               inntektFraSigrun: null,
               harBrukerOppgittForsikring: null,
               meldingTilNavDagerFraSykmelding: null,
+              korrigerer: null,
             },
             medlemskapVerdi: "JA",
             medlemskapAarsaker: [],

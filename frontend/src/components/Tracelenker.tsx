@@ -17,6 +17,16 @@ export const traceUrlFra = (body: unknown): string | undefined => {
   }
 };
 
+export const søknadIdFra = (body: unknown): string | undefined => {
+  if (typeof body !== "string" || body.length === 0) return undefined;
+  try {
+    const søknadId = JSON.parse(body)?.søknadId;
+    return typeof søknadId === "string" ? søknadId : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const Tracelenker = ({ lenker }: { lenker: Tracelenke[] }) => {
   if (lenker.length === 0) return null;
   return (

@@ -6,6 +6,7 @@ import {
   validateOrganisasjonsnummer,
   validatePeriodeInnenforSøknadsperioden,
   validateSykdomsgrad,
+  validateOptionalSøknadId,
   validateVedtaksperiodeId,
 } from "./formValidation";
 import { describe, expect, it } from "vitest";
@@ -214,5 +215,21 @@ describe("validatePeriodeInnenforSøknadsperioden", () => {
         sykdomTom: "",
       }),
     ).toEqual(true);
+  });
+});
+
+describe("validateOptionalSøknadId", () => {
+  it("godtar tomt felt og UUID", () => {
+    expect(validateOptionalSøknadId(undefined)).toEqual(true);
+    expect(validateOptionalSøknadId("  ")).toEqual(true);
+    expect(
+      validateOptionalSøknadId(" f75c33dd-3c89-4305-8de8-472a7e598f82 "),
+    ).toEqual(true);
+  });
+
+  it("avviser noe som ikke er en UUID", () => {
+    expect(validateOptionalSøknadId("abc")).toEqual(
+      "Søknad-ID må være en UUID",
+    );
   });
 });

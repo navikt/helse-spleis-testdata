@@ -71,6 +71,13 @@ export const validateVedtaksperiodeId = (value?: string): boolean | string =>
     value?.trim() ?? "",
   ) || "Vedtaksperiode-ID må være en UUID";
 
+export const validateOptionalSøknadId = (value?: string): boolean | string =>
+  !value?.trim() ||
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    value.trim(),
+  ) ||
+  "Søknad-ID må være en UUID";
+
 export const validatePeriodeInnenforSøknadsperioden = ({
   dato,
   fom,

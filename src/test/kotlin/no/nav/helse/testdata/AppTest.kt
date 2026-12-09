@@ -78,6 +78,54 @@ class AppTest {
     }
 
     @Test
+    fun `svarer med id-en til søknaden som ble sendt`() {
+        e2e {
+            val response =
+                client.post("/vedtaksperiode") {
+                    header("Content-Type", "application/json")
+                    setBody(data())
+                }
+            assertTrue(response.status.isSuccess())
+            val body = objectMapper.readTree(response.bodyAsText())
+            assertEquals(søknaden().path("id").asText(), body.path("søknadId").asText())
+            assertTrue(søknaden().path("korrigerer").isNull)
+        }
+    }
+
+    @Test
+    fun `sender søknad som korrigerer en tidligere søknad`() {
+        e2e {
+            val opprinnelig = "8f7e6d5c-4b3a-4210-9f8e-7d6c5b4a3210"
+            val response =
+                client.post("/vedtaksperiode") {
+                    header("Content-Type", "application/json")
+                    setBody(data(søknad = """{ "harAndreInntektskilder": false, "korrigerer": "$opprinnelig" }"""))
+                }
+            assertTrue(response.status.isSuccess())
+            assertEquals(opprinnelig, søknaden().path("korrigerer").asText())
+        }
+    }
+
+    @Test
+    fun `svarer uten søknad-id når det ikke sendes søknad`() {
+        e2e {
+            val response =
+                client.post("/vedtaksperiode") {
+                    header("Content-Type", "application/json")
+                    setBody(data(søknad = "null"))
+                }
+            assertTrue(response.status.isSuccess())
+            val body = objectMapper.readTree(response.bodyAsText())
+            assertTrue(body.path("søknadId").isNull)
+        }
+    }
+
+    private fun søknaden() =
+        (0 until testRapid.inspektør.size)
+            .map { testRapid.inspektør.message(it) }
+            .single { it.has("fravar") }
+
+    @Test
     fun `sender medlemskapsavklaring med årsaker`() {
         e2e {
             val response =

@@ -57,7 +57,8 @@ internal fun Routing.registerVedtaksperiodeApi(mediator: RapidsMediator) {
             mediator.publiser(fnr, forhåndsvurdering)
         }
 
-        søknad(vedtak, søknadId)?.also {
+        val sendtSøknad = søknad(vedtak, søknadId)
+        sendtSøknad?.also {
             log.info("produserer søknad, se sikkerlogg/tjenestekall for fnr")
             sikkerlogg.info("produserer søknad for fnr=$fnr")
             mediator.publiser(fnr, it)
@@ -70,7 +71,13 @@ internal fun Routing.registerVedtaksperiodeApi(mediator: RapidsMediator) {
         }
 
         call
-            .respond(HttpStatusCode.OK, SendteDokumenterResponse(traceUrl = gjeldendeTraceUrl()))
+            .respond(
+                HttpStatusCode.OK,
+                SendteDokumenterResponse(
+                    traceUrl = gjeldendeTraceUrl(),
+                    søknadId = søknadId.takeIf { sendtSøknad != null },
+                ),
+            )
             .also {
                 log.info("produsert dokumenter, se sikkerlogg/tjenestekall for fnr")
                 sikkerlogg.info("produsert dokumenter for fnr=$fnr")
@@ -120,6 +127,7 @@ private const val GYLDIGHET_DAGER = 16L
 
 internal data class SendteDokumenterResponse(
     val traceUrl: String?,
+    val søknadId: UUID? = null,
 )
 
 internal fun valider(vedtak: Vedtak): String? {

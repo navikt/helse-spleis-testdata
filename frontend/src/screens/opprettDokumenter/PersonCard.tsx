@@ -18,6 +18,7 @@ import { Checkbox } from "../../components/Checkbox";
 import { Card } from "../../components/Card";
 import { FetchButton } from "../../components/FetchButton";
 import { Tracelenke, Tracelenker } from "../../components/Tracelenker";
+import { CopyField } from "../../components/CopyField";
 import { SykdomTom } from "./SykdomTom";
 import { SykdomFom } from "./SykdomFom";
 import { DeleteButton } from "./DeleteButton";
@@ -76,6 +77,7 @@ export const PersonCard = ({
   isPersonNotFound,
   errorBody,
   tracelenker = [],
+  sendtSøknadId,
 }: {
   setErArbeidstaker: (value: boolean) => void;
   setPersonIkkeFunnet: (value: boolean) => void;
@@ -84,6 +86,7 @@ export const PersonCard = ({
   isPersonNotFound: boolean;
   errorBody?: string;
   tracelenker?: Tracelenke[];
+  sendtSøknadId?: string;
 }) => {
   const { register, formState, watch, setValue } = useFormContext();
   const [deleteErrorMessage, setDeleteErrorMessage] = useState<
@@ -274,6 +277,12 @@ export const PersonCard = ({
             <ErrorMessage>
               Noe gikk galt! Melding fra server: {errorBody}
             </ErrorMessage>
+          )}
+          {sendtSøknadId && (
+            <CopyField
+              label="Søknad-ID (til korrigering)"
+              value={sendtSøknadId}
+            />
           )}
           <Tracelenker lenker={tracelenker} />
         </VStack>

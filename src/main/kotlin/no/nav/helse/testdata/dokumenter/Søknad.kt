@@ -19,6 +19,8 @@ data class Søknad(
     val inntektFraSigrun: Int? = null,
     val harBrukerOppgittForsikring: Boolean? = null,
     val meldingTilNavDagerFraSykmelding: Periode? = null,
+    // id til søknaden denne korrigerer
+    val korrigerer: UUID? = null,
 ) {
     data class InntektFraNyttArbeidsforholdDto(
         val datoFom: LocalDate,
@@ -43,7 +45,7 @@ fun søknad(
             "arbeidsgiver": ${vedtak.somArbeidsgiver()},
             "arbeidssituasjon":"${vedtak.arbeidssituasjon}",
             "tidligereArbeidsgiverOrgnummer":${vedtak.søknad.tidligereArbeidsgiverOrgnummer?.somTidligereArbeidsgiverOrgnummer()},
-            "korrigerer":null,
+            "korrigerer":${søknad.korrigerer?.let { "\"$it\"" }},
             "korrigertAv":null,
             "soktUtenlandsopphold":null,
             "arbeidsgiverForskutterer":null,

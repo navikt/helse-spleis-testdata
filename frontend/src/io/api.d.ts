@@ -34,6 +34,7 @@ export interface SøknadDTO extends SykmeldingDTO {
   inntektFraSigrun?: number | null;
   harBrukerOppgittForsikring?: boolean | null;
   meldingTilNavDagerFraSykmelding?: PeriodeDTO | null;
+  korrigerer?: string | null;
 }
 
 export interface ArbeidsgiveropplysningerDTO {

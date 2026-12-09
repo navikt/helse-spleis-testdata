@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Tracelenker, traceUrlFra } from "./Tracelenker";
+import { Tracelenker, søknadIdFra, traceUrlFra } from "./Tracelenker";
 
 describe("traceUrlFra", () => {
   it("henter traceUrl fra svaret", () => {
@@ -15,6 +15,22 @@ describe("traceUrlFra", () => {
     expect(traceUrlFra("")).toBeUndefined();
     expect(traceUrlFra("ikke json")).toBeUndefined();
     expect(traceUrlFra(undefined)).toBeUndefined();
+  });
+});
+
+describe("søknadIdFra", () => {
+  it("henter søknadId fra svaret", () => {
+    expect(
+      søknadIdFra(
+        '{"traceUrl":null,"søknadId":"f75c33dd-3c89-4305-8de8-472a7e598f82"}',
+      ),
+    ).toBe("f75c33dd-3c89-4305-8de8-472a7e598f82");
+  });
+
+  it("gir ingenting når svaret mangler søknadId eller ikke er JSON", () => {
+    expect(søknadIdFra('{"søknadId":null}')).toBeUndefined();
+    expect(søknadIdFra("")).toBeUndefined();
+    expect(søknadIdFra("ikke json")).toBeUndefined();
   });
 });
 
